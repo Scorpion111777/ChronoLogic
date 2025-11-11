@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Розподіл технологічних операцій</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='workers.js') }}" defer></script>
+</head>
+<body>
+  <h1>Завантаження CSV</h1>
+
+  <form method="post" action="/process" enctype="multipart/form-data" id="upload-form">
+    <label>Файл CSV:
+      <input type="file" name="csvfile" required>
+    </label>
+    <br><br>
+
+    <h3>Робітники</h3>
+    <table id="workers-table">
+      <thead>
+        <tr><th>ID</th><th>Розряд</th><th>Обладнання</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button type="button" id="add-worker">+ Додати робітника</button>
+
+    <!-- hidden JSON field -->
+    <input type="hidden" name="workers_json" id="workers_json">
+    <br><br>
+
+    <button type="submit">Обробити</button>
+  </form>
+</body>
+</html>

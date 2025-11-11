@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Результат розподілу</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Результат розподілу операцій</h1>
+  <p>
+    <strong>Загальний час:</strong> {{ stats.total_sum }} хв <br>
+    <strong>Мінімальний можливий час завершення:</strong> {{ stats.makespan }} хв
+  </p>
+
+  <a href="/download/{{ filename }}">⬇️ Завантажити результат (CSV)</a>
+  <br><br>
+  <div class="table-container">
+    {{ table|safe }}
+  </div>
+
+  <br><a href="/">⬅️ Назад</a>
+</body>
+</html>
